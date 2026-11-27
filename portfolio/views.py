@@ -13,4 +13,7 @@ def resume(request):
     return render(request, "portfolio/resume.html")
 
 def rayjolt(request):
-    return render(request, "portfolio/technical.html")
+    return render(request, "portfolio/technical_rayjolt.html")
+
+def tcmg(request):
+    return render(request, "portfolio/technical_tcmg.html")

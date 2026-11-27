@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import home, contact, projects, resume, rayjolt
+from .views import home, contact, projects, resume, rayjolt, tcmg
 
 urlpatterns = [
     path("", home, name="home"),
@@ -7,4 +7,5 @@ urlpatterns = [
     path("projects/", projects, name="projects"),
     path("resume/", resume, name="resume"),
     path("projects/rayjolt-pool/", rayjolt, name="rayjolt"),
+    path("projects/tcmg/", tcmg, name="tcmg"),
 ]
