@@ -35,6 +35,12 @@
 								rel="noopener noreferrer">
 									Play on Itch.io
 								</a>
+								<a class="btn btn-primary"
+								href="https://github.com/smillig/rayjolt"
+								target="_blank"
+								rel="noopener noreferrer">
+									View Source
+								</a>
 							</div>
 						</div>
 						<img class="img-fluid" src="{% static 'portfolio/assets/RayJoltPool.png' %}" alt="..." />
@@ -67,7 +73,7 @@
                             </a>
 							</div>
 						</div>
-						<img class="img-fluid" src="{% static 'portfolio/assets/TCMG.png' %}" alt="..." />
+						<img class="img-fluid" src="{% static 'portfolio/assets/tcmg_play2.gif' %}" alt="..." />
 						</a>
 					</div>
 				</div>
@@ -78,19 +84,24 @@
 					<div class="d-flex align-items-center">
 						<div class="p-5">
 							<h2 class="fw-bolder">Driving To Grandmas</h2>
-							<p class="text-muted">A management game about traveling across the country to your mother's house. You play as a father on a road trip with his family. You will make decisions about where to stop on the way, what to do there and play minigames to appease the needs of your family members. If you fail it may just spell the end of married life. Developed in Unreal 5.
+							<p class="text-muted">A road-trip management game developed in Unreal Engine 5. Originally prototyped by designers in Blueprints, I refactored the core simulation (AGmaGameState, AVehicleActor, APassenger) into C++ to eliminate state bugs and fragile Tick chains. I exposed Dynamic Multicast Delegates, UDataAsset stop definitions, and BindWidget UMG base classes—giving designers a safe, timer-driven foundation to build maps, minigames, and UI layouts on top of.
                             </p>
 							<div class="row row-cols-2 row-cols-md-5 g-3 mt-4 pt-4 border-top">
 								<div class="col"><div class="bg-light rounded-4 p-3 text-center small fw-bolder">C++</div></div>
 								<div class="col"><div class="bg-light rounded-4 p-3 text-center small fw-bolder">UE 5</div></div>
                 			</div>
 							<p></p>
-							<a class="btn btn-primary"
-                            href="https://futuregames.itch.io/driving-to-grandmas"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                                View on Itch.io
-                            </a>
+							<div class="d-flex flex-wrap gap-2">
+								<a class="btn btn-primary" href="{% url 'driving_to_grandmas' %}">
+									Technical Breakdown
+								</a>
+								<a class="btn btn-primary"
+									href="https://futuregames.itch.io/driving-to-grandmas"
+									target="_blank"
+									rel="noopener noreferrer">
+										View on Itch.io
+								</a>
+							</div>
 						</div>
 						<img class="img-fluid" src="{% static 'portfolio/assets/DrivingToGmasWeb.png' %}" alt="..." />
 						</a>
@@ -103,7 +114,7 @@
 					<div class="d-flex align-items-center">
 						<div class="p-5">
 							<h2 class="fw-bolder">Containment Breach</h2>
-							<p class="text-muted">A fast paced shooter where you are a parasite with no weapons. Luckily you can inhabit those that do. Can you navigate the spaceport you've been brought to and escape to freedom? Developed in Unity 6.
+							<p class="text-muted">A fast-paced possession shooter developed in Unity 6 (C#). I engineered the enemy AI state machine and Unity NavMesh integration to support distinct patrol, turret, and pursuit behaviors, exposing FOV, detection radius, pursuit range, and engagement-distance tuning variables for designers. I also architected ScriptableObject templates for weapons and enemy types alongside a shared player/enemy inheritance hierarchy, enabling seamless enemy possession with type-specific weapons and abilities.
                             </p>
 							<div class="row row-cols-2 row-cols-md-5 g-3 mt-4 pt-4 border-top">
 								<div class="col"><div class="bg-light rounded-4 p-3 text-center small fw-bolder">C#</div></div>

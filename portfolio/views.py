@@ -17,3 +17,6 @@ def rayjolt(request):
 
 def tcmg(request):
     return render(request, "portfolio/technical_tcmg.html")
+
+def driving_to_grandmas(request):
+    return render(request, "portfolio/technical_grandmas.html")

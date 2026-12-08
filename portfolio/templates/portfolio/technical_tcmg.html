@@ -18,47 +18,42 @@
         <div class="card shadow border-0 rounded-4 overflow-hidden">
             <div class="card-body p-5">
                 <div class="row gx-5 align-items-center">
-                    <div class="col-lg-7">
+                    <div class="col-lg-10">
                         <div class="badge bg-gradient-primary-to-secondary text-white mb-3">
-                            <div class="text-uppercase">TCMG! and GAS · Technical Case Study</div>
+                            <div class="text-uppercase">TCMG! (The CEO Must Go) · Technical Case Study</div>
                         </div>
                         <h1 class="display-5 fw-bolder mb-3">
                             <span class="text-gradient d-inline">TCMG!</span>
                         </h1>
                         <p class="lead text-muted mb-4">
-                            A fast paced physics based action game using Unreal's Gameplay Attribute System.
-                            <strong>Unreal Engine 5</strong>, <strong>GAS</strong>, <strong>Physics</strong>
-                            , compiled for Windows and Linux.
+                            A kinetic, physics-driven office brawler and action RPG built in <strong>Unreal Engine 5.7</strong>.
+                            Players scavenge office environments for melee, thrown, and hybrid weapons to inflict status effects,
+                            ragdoll enemies, and chain Burnout-inspired combos—powered by <strong>C++</strong>,
+                            <strong>GAS</strong>, <strong>Chaos Physics</strong>, and <strong>Behavior Trees</strong>,
+                            compiled for Windows (DX12) and Linux (Vulkan).
                         </p>
                         <div class="d-flex flex-wrap gap-3">
-                            <!-- <a class="btn btn-primary px-4 py-2 fw-bolder"
-                               href="https://smilligames.itch.io/ray-jolt-pool"
+                            <a class="btn btn-primary px-4 py-2 fw-bolder"
+                               href="https://futuregames.itch.io/tcmg-the-ceo-must-go"
                                target="_blank" rel="noopener noreferrer">
-                                <i class="bi bi-controller me-2"></i>Play on Itch.io
-                            </a> -->
-                            <!-- <a class="btn btn-outline-dark px-4 py-2 fw-bolder"
-                               href="https://github.com/smillig"
-                               target="_blank" rel="noopener noreferrer">
-                                <i class="bi bi-github me-2"></i>Source Code
-                            </a> -->
+                                <i class="bi bi-controller me-2"></i>View on Itch.io
+                            </a>
                         </div>
                     </div>
-                    <!-- <div class="col-lg-5 mt-4 mt-lg-0 text-center">
-                        <img class="img-fluid rounded-4 shadow-sm"
-                             src="{% static 'portfolio/assets/RayJoltPool.png' %}"
-                             alt="RayJolt Pool Screenshot" />
-                    </div> -->
                 </div>
 
                 <!-- Quick Tech Stack Strip -->
                 <div class="row row-cols-2 row-cols-md-5 g-3 mt-4 pt-4 border-top">
                     <div class="col"><div class="bg-light rounded-4 p-3 text-center small fw-bolder">C++</div></div>
-                    <div class="col"><div class="bg-light rounded-4 p-3 text-center small fw-bolder">Unreal Engine 5</div></div>
+                    <div class="col"><div class="bg-light rounded-4 p-3 text-center small fw-bolder">Unreal Engine 5.7</div></div>
                     <div class="col"><div class="bg-light rounded-4 p-3 text-center small fw-bolder">GAS</div></div>
+                    <div class="col"><div class="bg-light rounded-4 p-3 text-center small fw-bolder">Chaos Physics</div></div>
+                    <div class="col"><div class="bg-light rounded-4 p-3 text-center small fw-bolder">Behavior Trees</div></div>
                 </div>
             </div>
         </div>
     </section>
+
     <!-- Architecture Diagram Card -->
     <section class="mb-5">
         <div class="card shadow border-0 rounded-4">
@@ -66,15 +61,16 @@
                 <div class="text-center mb-4">
                     <h2 class="fw-bolder text-primary mb-2">Game Architecture</h2>
                     <p class="text-muted mb-0">
-                        Systems communicate exclusively through the central <code>entt::registry</code>—keeping gameplay rules,
-                        physics, rendering, audio, and LAN networking cleanly decoupled.
+                        Player GAS state and inventory live on <code>ACharacterPlayerState</code> (Model), driving
+                        <code>AGeneralCharacter</code> (Controller) and delegate-bound UMG widgets (View) alongside
+                        Chaos Physics and AI Behavior Trees.
                     </p>
                 </div>
 
                 <div class="bg-light rounded-4 p-3 p-md-4 text-center">
                     <svg viewBox="0 0 980 610" xmlns="http://www.w3.org/2000/svg"
                         style="max-width: 100%; height: auto; font-family: 'Plus Jakarta Sans', system-ui, sans-serif;"
-                        role="img" aria-label="RayJolt Pool ECS and Engine Architecture Diagram">
+                        role="img" aria-label="TCMG Unreal Engine 5.7 GAS and MVC Architecture Diagram">
                         <defs>
                             <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                                 <stop offset="0%" stop-color="#1e30f3" />
@@ -95,179 +91,170 @@
                             </marker>
                         </defs>
 
-                        <!-- TIER 1: APPLICATION ENTRY & FRAME LOOP -->
+                        <!-- TIER 1: CONTROLLER & INPUT ENTRY -->
                         <rect x="48" y="16" width="902" height="58" rx="12" fill="url(#heroGrad)" />
                         <text x="499" y="41" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">
-                            BilliardsGame :: UpdateDrawFrame()  &amp;  EntityFactory
+                            AGeneralCharacter (Controller)  &amp;  UEnhancedInputComponent
                         </text>
                         <text x="499" y="61" text-anchor="middle" fill="#e9ecef" font-size="12">
-                            Desktop Fixed-Step Loop  |  Emscripten WebAssembly (emscripten_set_main_loop_arg)
+                            EquipWeaponFromHotbar() |  Interaction Sweeps  |  Hotbar Scroll
                         </text>
 
-                        <!-- Connector lines: Core -> Gameplay Systems -->
+                        <!-- Connector lines: Controller -> Gameplay Systems -->
                         <line x1="154" y1="74" x2="154" y2="102" stroke="#495057" stroke-width="1.8" marker-end="url(#arrowDark)" />
                         <line x1="384" y1="74" x2="384" y2="102" stroke="#495057" stroke-width="1.8" marker-end="url(#arrowDark)" />
                         <line x1="614" y1="74" x2="614" y2="102" stroke="#495057" stroke-width="1.8" marker-end="url(#arrowDark)" />
                         <line x1="844" y1="74" x2="844" y2="102" stroke="#495057" stroke-width="1.8" marker-end="url(#arrowDark)" />
 
-                        <!-- TIER 2: GAMEPLAY & SIMULATION SYSTEMS -->
-                        <!-- LogicSystem -->
+                        <!-- TIER 2: CORE GAMEPLAY & GAS SYSTEMS -->
                         <rect x="48" y="106" width="212" height="72" rx="10" fill="#ffffff" stroke="#1e30f3" stroke-width="2" />
-                        <text x="154" y="132" text-anchor="middle" fill="#1e30f3" font-size="14" font-weight="700">LogicSystem</text>
-                        <text x="154" y="150" text-anchor="middle" fill="#495057" font-size="11">Drain Contact Queue, Detect Rest</text>
-                        <text x="154" y="165" text-anchor="middle" fill="#6c757d" font-size="11">&amp; Runaway Ball Fallbacks</text>
+                        <text x="154" y="132" text-anchor="middle" fill="#1e30f3" font-size="13" font-weight="700">AbilitySystemComp</text>
+                        <text x="154" y="150" text-anchor="middle" fill="#495057" font-size="11">Mixed Rep on PlayerState,</text>
+                        <text x="154" y="165" text-anchor="middle" fill="#6c757d" font-size="11">Minimal Rep on AEnemyBase</text>
 
-                        <!-- RulesSystem -->
                         <rect x="278" y="106" width="212" height="72" rx="10" fill="#ffffff" stroke="#1e30f3" stroke-width="2" />
-                        <text x="384" y="132" text-anchor="middle" fill="#1e30f3" font-size="14" font-weight="700">RulesSystem</text>
-                        <text x="384" y="150" text-anchor="middle" fill="#495057" font-size="11">League 8-Ball Evaluation,</text>
-                        <text x="384" y="165" text-anchor="middle" fill="#6c757d" font-size="11">Long-String Spotting &amp; Turns</text>
+                        <text x="384" y="132" text-anchor="middle" fill="#1e30f3" font-size="13" font-weight="700">UComboCalculation</text>
+                        <text x="384" y="150" text-anchor="middle" fill="#495057" font-size="11">Dex/Int Attribute Capture,</text>
+                        <text x="384" y="165" text-anchor="middle" fill="#6c757d" font-size="11">Durability Decay &amp; SetByCaller</text>
 
-                        <!-- AISystem -->
                         <rect x="508" y="106" width="212" height="72" rx="10" fill="#ffffff" stroke="#1e30f3" stroke-width="2" />
-                        <text x="614" y="132" text-anchor="middle" fill="#1e30f3" font-size="14" font-weight="700">AISystem</text>
-                        <text x="614" y="150" text-anchor="middle" fill="#495057" font-size="11">Ghost-Ball Shot Geometry,</text>
-                        <text x="614" y="165" text-anchor="middle" fill="#6c757d" font-size="11">Clearance &amp; Easy/Med/Hard AI</text>
+                        <text x="614" y="132" text-anchor="middle" fill="#1e30f3" font-size="13" font-weight="700">GenCharacterMovement</text>
+                        <text x="614" y="150" text-anchor="middle" fill="#495057" font-size="11">Live MoveSpeed Attribute &amp;</text>
+                        <text x="614" y="165" text-anchor="middle" fill="#6c757d" font-size="11">Stun / Freeze Tag Halts</text>
 
-                        <!-- InputSystem -->
                         <rect x="738" y="106" width="212" height="72" rx="10" fill="#ffffff" stroke="#1e30f3" stroke-width="2" />
-                        <text x="844" y="132" text-anchor="middle" fill="#1e30f3" font-size="14" font-weight="700">InputSystem</text>
-                        <text x="844" y="150" text-anchor="middle" fill="#495057" font-size="11">Mouse, Remappable Keys,</text>
-                        <text x="844" y="165" text-anchor="middle" fill="#6c757d" font-size="11">Gamepad, Touch &amp; Ball-in-Hand</text>
+                        <text x="844" y="132" text-anchor="middle" fill="#1e30f3" font-size="13" font-weight="700">AGASWorldItem</text>
+                        <text x="844" y="150" text-anchor="middle" fill="#495057" font-size="11">Melee, Thrown &amp; Rage Weapons</text>
+                        <text x="844" y="165" text-anchor="middle" fill="#6c757d" font-size="11">UWeaponBase PrimaryDataAsset</text>
 
-                        <!-- Bidirectional Arrows: Gameplay Systems <-> EnTT Registry -->
+                        <!-- Bidirectional Arrows: Gameplay Systems <-> PlayerState Model -->
                         <line x1="154" y1="181" x2="154" y2="211" stroke="#1e30f3" stroke-width="1.8" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)" />
                         <line x1="384" y1="181" x2="384" y2="211" stroke="#1e30f3" stroke-width="1.8" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)" />
                         <line x1="614" y1="181" x2="614" y2="211" stroke="#1e30f3" stroke-width="1.8" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)" />
                         <line x1="844" y1="181" x2="844" y2="211" stroke="#1e30f3" stroke-width="1.8" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)" />
 
-                        <!-- TIER 3: CENTRAL ENTT REGISTRY (SINGLE SOURCE OF TRUTH) -->
+                        <!-- TIER 3: CENTRAL MODEL (ACharacterPlayerState + UCharacterAttributeSet) -->
                         <rect x="48" y="215" width="902" height="124" rx="14" fill="url(#hubGrad)" />
                         <text x="499" y="239" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">
-                            entt::registry  (Central Data Hub — Zero Direct System Coupling)
+                            ACharacterPlayerState (Model &amp; Persistent GAS Owner)
                         </text>
 
-                        <!-- Components Sub-card -->
+                        <!-- Attributes Sub-card -->
                         <rect x="66" y="252" width="424" height="72" rx="8" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" />
-                        <text x="278" y="272" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700">Entity Components</text>
-                        <text x="278" y="292" text-anchor="middle" fill="#e9ecef" font-size="11">TransformComponent · PhysicsComponent · RenderComponent</text>
-                        <text x="278" y="309" text-anchor="middle" fill="#ced4da" font-size="11">BallComponent · CueStick · Pocket · Player · PocketedTag</text>
+                        <text x="278" y="272" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700">UCharacterAttributeSet</text>
+                        <text x="278" y="292" text-anchor="middle" fill="#e9ecef" font-size="11">Health · Stamina · MoveSpeed · Combo · Rage · LevelUpPoints</text>
+                        <text x="278" y="309" text-anchor="middle" fill="#ced4da" font-size="11">Elevator Upgrades: Combo Multiplier · Flat Bonus · Durability</text>
 
-                        <!-- Context Resources Sub-card -->
+                        <!-- Inventory & Delegates Sub-card -->
                         <rect x="508" y="252" width="424" height="72" rx="8" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" />
-                        <text x="720" y="272" text-anchor="middle" fill="#f9a8d4" font-size="12" font-weight="700">Shared Context Resources (registry.ctx)</text>
-                        <text x="720" y="292" text-anchor="middle" fill="#e9ecef" font-size="11">GameStateResource (State Machine, Lobby Slots, Teams)</text>
-                        <text x="720" y="309" text-anchor="middle" fill="#ced4da" font-size="11">TurnReport · AudioStateResource · InputBindingsResource</text>
+                        <text x="720" y="272" text-anchor="middle" fill="#f9a8d4" font-size="12" font-weight="700">MVC Inventory &amp; Travel Persistence</text>
+                        <text x="720" y="292" text-anchor="middle" fill="#e9ecef" font-size="11">Hotbar (FWeaponItem[]) · OnInventoryUpdated · OnActiveItemChanged</text>
+                        <text x="720" y="309" text-anchor="middle" fill="#ced4da" font-size="11">ModifyComboTimer() · CopyProperties() · RestoreHotbarAbilities()</text>
 
-                        <!-- Bidirectional Arrows: EnTT Registry <-> Interface Systems -->
+                        <!-- Bidirectional Arrows: PlayerState <-> Downstream Systems -->
                         <line x1="154" y1="342" x2="154" y2="372" stroke="#e21e80" stroke-width="1.8" marker-start="url(#arrowAccent)" marker-end="url(#arrowAccent)" />
                         <line x1="384" y1="342" x2="384" y2="372" stroke="#e21e80" stroke-width="1.8" marker-start="url(#arrowAccent)" marker-end="url(#arrowAccent)" />
                         <line x1="614" y1="342" x2="614" y2="372" stroke="#e21e80" stroke-width="1.8" marker-start="url(#arrowAccent)" marker-end="url(#arrowAccent)" />
                         <line x1="844" y1="342" x2="844" y2="372" stroke="#e21e80" stroke-width="1.8" marker-start="url(#arrowAccent)" marker-end="url(#arrowAccent)" />
 
-                        <!-- TIER 4: ENGINE & NETWORK INTERFACE SYSTEMS -->
-                        <!-- PhysicsSystem -->
+                        <!-- TIER 4: VIEW, AI, PHYSICS & PERSISTENCE -->
                         <rect x="48" y="376" width="212" height="62" rx="10" fill="#ffffff" stroke="#e21e80" stroke-width="2" />
-                        <text x="154" y="401" text-anchor="middle" fill="#c2185b" font-size="14" font-weight="700">PhysicsSystem</text>
-                        <text x="154" y="421" text-anchor="middle" fill="#495057" font-size="11">Step World &amp; Sync Transforms</text>
+                        <text x="154" y="401" text-anchor="middle" fill="#c2185b" font-size="13" font-weight="700">UMG Widgets (View)</text>
+                        <text x="154" y="421" text-anchor="middle" fill="#495057" font-size="11">Delegate-Bound Hotbar &amp; HUD</text>
 
-                        <!-- RenderSystem + UISystem -->
                         <rect x="278" y="376" width="212" height="62" rx="10" fill="#ffffff" stroke="#e21e80" stroke-width="2" />
-                        <text x="384" y="401" text-anchor="middle" fill="#c2185b" font-size="14" font-weight="700">Render &amp; UISystem</text>
-                        <text x="384" y="421" text-anchor="middle" fill="#495057" font-size="11">3D Models, Aim Ray &amp; Scaled UI</text>
+                        <text x="384" y="401" text-anchor="middle" fill="#c2185b" font-size="13" font-weight="700">AI &amp; Panic Director</text>
+                        <text x="384" y="421" text-anchor="middle" fill="#495057" font-size="11">Behavior Trees &amp; EQS Queries</text>
 
-                        <!-- NetworkSystem -->
                         <rect x="508" y="376" width="212" height="62" rx="10" fill="#ffffff" stroke="#e21e80" stroke-width="2" />
-                        <text x="614" y="401" text-anchor="middle" fill="#c2185b" font-size="14" font-weight="700">NetworkSystem</text>
-                        <text x="614" y="421" text-anchor="middle" fill="#495057" font-size="11">Sanitized Shots &amp; State Sync</text>
+                        <text x="614" y="401" text-anchor="middle" fill="#c2185b" font-size="13" font-weight="700">Chaos Physics &amp; VFX</text>
+                        <text x="614" y="421" text-anchor="middle" fill="#495057" font-size="11">Ragdolls, CCD &amp; Niagara Decals</text>
 
-                        <!-- SoundSystem -->
                         <rect x="738" y="376" width="212" height="62" rx="10" fill="#ffffff" stroke="#e21e80" stroke-width="2" />
-                        <text x="844" y="401" text-anchor="middle" fill="#c2185b" font-size="14" font-weight="700">SoundSystem</text>
-                        <text x="844" y="421" text-anchor="middle" fill="#495057" font-size="11">Velocity SFX &amp; BGM Stream</text>
+                        <text x="844" y="401" text-anchor="middle" fill="#c2185b" font-size="13" font-weight="700">Seamless Travel</text>
+                        <text x="844" y="421" text-anchor="middle" fill="#495057" font-size="11">Elevator Hub &amp; State Carryover</text>
 
-                        <!-- Arrows: Interface Systems <-> External SDKs -->
+                        <!-- Arrows: Tier 4 <-> Unreal Subsystems -->
                         <line x1="154" y1="438" x2="154" y2="466" stroke="#495057" stroke-width="1.8" marker-start="url(#arrowDark)" marker-end="url(#arrowDark)" />
                         <line x1="384" y1="438" x2="384" y2="466" stroke="#495057" stroke-width="1.8" marker-start="url(#arrowDark)" marker-end="url(#arrowDark)" />
                         <line x1="614" y1="438" x2="614" y2="466" stroke="#495057" stroke-width="1.8" marker-start="url(#arrowDark)" marker-end="url(#arrowDark)" />
                         <line x1="844" y1="438" x2="844" y2="466" stroke="#495057" stroke-width="1.8" marker-start="url(#arrowDark)" marker-end="url(#arrowDark)" />
 
-                        <!-- TIER 5: EXTERNAL SDK BRIDGES & HARDWARE -->
-                        <!-- PhysicsSetup (Jolt) -->
+                        <!-- TIER 5: ENGINE SUBSYSTEMS, PLATFORMS & TOOLING -->
                         <rect x="48" y="470" width="212" height="114" rx="10" fill="#212529" />
-                        <text x="154" y="495" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">PhysicsSetup (Jolt)</text>
-                        <text x="154" y="517" text-anchor="middle" fill="#adb5bd" font-size="11">LinearCast CCD &amp; BroadPhase</text>
-                        <text x="154" y="534" text-anchor="middle" fill="#adb5bd" font-size="11">Layers: SLATE / SLATEBALLS</text>
-                        <text x="154" y="551" text-anchor="middle" fill="#7dd3fc" font-size="11">PoolContactListener (Mutex)</text>
-                        <text x="154" y="568" text-anchor="middle" fill="#6c757d" font-size="10">ThreadPool / SingleThreaded Web</text>
+                        <text x="154" y="495" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">UE 5.7 GAS Pipeline</text>
+                        <text x="154" y="517" text-anchor="middle" fill="#adb5bd" font-size="11">GameplayEffectComponents</text>
+                        <text x="154" y="534" text-anchor="middle" fill="#adb5bd" font-size="11">Static GameplayCues (GC_RockHit)</text>
+                        <text x="154" y="551" text-anchor="middle" fill="#7dd3fc" font-size="11">FGameplayEffectQuery</text>
+                        <text x="154" y="568" text-anchor="middle" fill="#6c757d" font-size="10">Single-Frame Context Specs</text>
 
-                        <!-- RenderSetup (Raylib + ImGui) -->
                         <rect x="278" y="470" width="212" height="114" rx="10" fill="#212529" />
-                        <text x="384" y="495" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">RenderSetup &amp; ImGui</text>
-                        <text x="384" y="517" text-anchor="middle" fill="#adb5bd" font-size="11">Raylib 3D + Custom Lighting</text>
-                        <text x="384" y="534" text-anchor="middle" fill="#adb5bd" font-size="11">GLSL #330 / WebGL ES #100</text>
-                        <text x="384" y="551" text-anchor="middle" fill="#f9a8d4" font-size="11">ImGuiSettingsHandler</text>
-                        <text x="384" y="568" text-anchor="middle" fill="#6c757d" font-size="10">Persists Graphics &amp; Audio (.ini)</text>
+                        <text x="384" y="495" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Cross-Compilation</text>
+                        <text x="384" y="517" text-anchor="middle" fill="#adb5bd" font-size="11">Windows (DX12 / SM6)</text>
+                        <text x="384" y="534" text-anchor="middle" fill="#adb5bd" font-size="11">Linux Clang + Vulkan SM6</text>
+                        <text x="384" y="551" text-anchor="middle" fill="#f9a8d4" font-size="11">~10ms Frame (90–100 FPS)</text>
+                        <text x="384" y="568" text-anchor="middle" fill="#6c757d" font-size="10">Non-Ticking Item Actors</text>
 
-                        <!-- NetworkSetup (ENet) -->
                         <rect x="508" y="470" width="212" height="114" rx="10" fill="#212529" />
-                        <text x="614" y="495" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">NetworkSetup (ENet)</text>
-                        <text x="614" y="517" text-anchor="middle" fill="#adb5bd" font-size="11">Authoritative Host / Client</text>
-                        <text x="614" y="534" text-anchor="middle" fill="#adb5bd" font-size="11">UDP Game Channel (:54321)</text>
-                        <text x="614" y="551" text-anchor="middle" fill="#7dd3fc" font-size="11">LAN Discovery Beacon (:54322)</text>
-                        <text x="614" y="568" text-anchor="middle" fill="#6c757d" font-size="10">Disconnect Rejoin / AI Takeover</text>
+                        <text x="614" y="495" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Transitions &amp; Hooks</text>
+                        <text x="614" y="517" text-anchor="middle" fill="#adb5bd" font-size="11">StartCameraFade</text>
+                        <text x="614" y="534" text-anchor="middle" fill="#adb5bd" font-size="11">bHoldWhenFinished</text>
+                        <text x="614" y="551" text-anchor="middle" fill="#7dd3fc" font-size="11">DisableInput During Travel</text>
+                        <text x="614" y="568" text-anchor="middle" fill="#6c757d" font-size="10">Designer SFX/VFX Event Hooks</text>
 
-                        <!-- Raylib Audio -->
                         <rect x="738" y="470" width="212" height="114" rx="10" fill="#212529" />
-                        <text x="844" y="495" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Raylib Audio (raudio)</text>
-                        <text x="844" y="517" text-anchor="middle" fill="#adb5bd" font-size="11">LoadSoundAlias Voice Pools</text>
-                        <text x="844" y="534" text-anchor="middle" fill="#adb5bd" font-size="11">BGM OGG/MP3 Streaming</text>
-                        <text x="844" y="551" text-anchor="middle" fill="#f9a8d4" font-size="11">Impact-Scaled Pitch &amp; Vol</text>
-                        <text x="844" y="568" text-anchor="middle" fill="#6c757d" font-size="10">Procedural Waveform Fallback</text>
+                        <text x="844" y="495" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Debug &amp; Perf Tooling</text>
+                        <text x="844" y="517" text-anchor="middle" fill="#adb5bd" font-size="11">.dmp + .pdb Crash Analysis</text>
+                        <text x="844" y="534" text-anchor="middle" fill="#adb5bd" font-size="11">JetBrains Rider x64 Disasm</text>
+                        <text x="844" y="551" text-anchor="middle" fill="#f9a8d4" font-size="11">TWeakObjectPtr GC Guards</text>
+                        <text x="844" y="568" text-anchor="middle" fill="#6c757d" font-size="10">stat unit / scenerendering</text>
 
-                        <!-- Side-Channel Arrow: Jolt Thread-Safe Contact Queue -> LogicSystem -->
-                        <path d="M 48 546 L 18 546 L 18 142 L 42 142"
+                        <!-- Side-Channel Arrow: Combo State -> GameMode Panic Director -->
+                        <path d="M 48 282 L 18 282 L 18 407 L 42 407"
                             fill="none" stroke="#e21e80" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowAccent)" />
                         <text x="13" y="345" transform="rotate(-90 13 345)" text-anchor="middle" fill="#c2185b" font-size="11" font-weight="700">
-                            Mutex Contact Queue (OnContactAdded / Persisted)
+                            OnNewCombo / TriggerLevelPanic()
                         </text>
                     </svg>
                 </div>
             </div>
         </div>
-    </section> 
+    </section>
+
     <div class="row gx-5 justify-content-center">
         <div class="col-lg-11 col-xl-10">
-            <!-- Section 1: Raylib + Jolt Physics -->
+
+            <!-- Section 1: GAS & Character Architecture -->
             <section class="mb-5">
                 <div class="card shadow border-0 rounded-4">
                     <div class="card-body p-5">
-                        <h2 class="fw-bolder text-primary mb-3">1. Tying Raylib &amp; Jolt Physics Together</h2>
+                        <h2 class="fw-bolder text-primary mb-3">1. Gameplay Ability System (GAS) &amp; Character Architecture</h2>
                         <p class="text-muted">
-                            Instead of relying on a monolithic engine, <code>PhysicsSetup</code> and <code>RenderSetup</code>
-                            bridge Jolt's rigid-body simulation with Raylib's 3D rendering pipeline. Each ball uses
-                            <code>EMotionQuality::LinearCast</code> for continuous collision detection so high-power break shots never tunnel.
+                            Engineered a C++ GAS foundation around a universal <code>UCharacterAttributeSet</code> managing
+                            core gameplay attributes (<code>Health</code>, <code>Stamina</code>, <code>MoveSpeed</code>,
+                            <code>Combo</code>, <code>Rage</code>, and <code>LevelUpPoints</code>) alongside elevator-upgrade
+                            modifiers that scale combo multipliers, flat combo bonuses, and persistent weapon durability.
                         </p>
                         <div class="row g-4 mt-2">
                             <div class="col-md-6">
                                 <div class="bg-light p-4 rounded-4 h-100">
-                                    <h5 class="fw-bolder mb-2">Pocket Illusion via Collision Layers</h5>
+                                    <h5 class="fw-bolder mb-2">Polymorphic Ownership &amp; Replication</h5>
                                     <p class="small text-muted mb-0">
-                                        Cutting 6 circular holes into a static triangle mesh often creates snagging edges. Instead,
-                                        I separated the table into <code>STATIC</code> rails and a solid <code>SLATE</code> bed.
-                                        When a ball enters a pocket <code>SENSOR</code>, its layer swaps to <code>SLATEBALLS</code>,
-                                        disabling collisions with the slate so it drops naturally into the pocket.
+                                        Refactored characters into <code>ABaseCharacter</code> &rarr; <code>AGeneralCharacter</code> (Player)
+                                        and <code>AEnemyBase</code> (AI). Player ASC and Attributes reside on
+                                        <code>ACharacterPlayerState</code> (Mixed replication) to persist across respawns and level
+                                        transitions, while enemy ASCs live directly on <code>AEnemyBase</code> (Minimal replication).
                                     </p>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="bg-light p-4 rounded-4 h-100">
-                                    <h5 class="fw-bolder mb-2">Solving Physics Edge Cases</h5>
+                                    <h5 class="fw-bolder mb-2">Movement, Modular GEs &amp; Input</h5>
                                     <p class="small text-muted mb-0">
-                                        Waking a cue ball touching an opponent ball normally fires <code>OnContactAdded</code> even when
-                                        shooting away. By computing relative closing speed (<code>dot(v_rel, n) &gt; 0</code>) in the
-                                        contact listener, fouls only trigger when genuinely striking into a ball. Moving killplane-caught
-                                        balls to <code>SENSOR</code> also prevents trailing balls from waking sleeping pocketed balls.
+                                        <code>UGenCharacterMovementComponent</code> overrides <code>GetMaxSpeed()</code> to read
+                                        live GAS <code>MoveSpeed</code> and halt velocity on <code>Status.Debuff.Stun</code> or
+                                        <code>Status.Debuff.Freeze</code>. Paired with UE5 Gameplay Effect Components, static
+                                        Gameplay Cues (<code>GC_RockHit</code>), and C++ <code>UEnhancedInputComponent</code> bindings.
                                     </p>
                                 </div>
                             </div>
@@ -276,65 +263,68 @@
                 </div>
             </section>
 
-            <!-- Section 2: EnTT ECS Architecture -->
+            <!-- Section 2: Combo System & Execution Calculations -->
             <section class="mb-5">
                 <div class="card shadow border-0 rounded-4">
                     <div class="card-body p-5">
-                        <h2 class="fw-bolder text-primary mb-3">2. Loosely Coupled Gameplay with EnTT (ECS)</h2>
+                        <h2 class="fw-bolder text-primary mb-3">2. Cascading Combo System &amp; Custom Execution Calculations</h2>
                         <p class="text-muted">
-                            Every game object is composed of lightweight data components (<code>TransformComponent</code>,
-                            <code>PhysicsComponent</code>, <code>RenderComponent</code>, <code>BallComponent</code>,
-                            <code>CueStickComponent</code>), while systems communicate strictly through registry views and
-                            shared context resources (<code>GameStateResource</code>, <code>TurnReport</code>).
+                            Designed a data-driven Burnout-style combo loop that cleanly separates score math from timer state:
                         </p>
                         <ul class="text-muted mb-0">
                             <li class="mb-2">
-                                <strong>Thread-Safe Collision Bridging:</strong> Jolt's multi-threaded contact listener queues
-                                entity pairs under a mutex, which <code>LogicSystem</code> drains on the main thread before
-                                evaluating ball rest states.
+                                <strong>Cascading Gameplay Effects:</strong> <code>GE_AddCombo</code> (Instant) adds combo points
+                                and applies <code>GE_ComboTimer</code> (Duration, Stack Limit 1, Refresh on Application), which grants
+                                <code>Status.Combo.Active</code> and triggers <code>GE_ComboReset</code> upon normal expiration.
                             </li>
                             <li class="mb-2">
-                                <strong>Deterministic League Rules:</strong> <code>RulesSystem</code> evaluates pre-shot snapshots
-                                (handling break-shot 8-ball spotting, open-table group choices, scratch ball-in-hand placement,
-                                and Long-String non-overlapping ball respawns).
+                                <strong>Dynamic Timer Manipulation (<code>SetByCaller</code>):</strong> <code>ACharacterPlayerState::ModifyComboTimer</code>
+                                uses a "Swap and Reapply" pattern—querying remaining time via <code>FGameplayEffectQuery</code>,
+                                removing the active timer early to avoid expiration resets, and injecting adjusted bonuses or
+                                penalties via <code>SetByCaller.ComboTime</code>.
                             </li>
                             <li>
-                                <strong>State-Driven Immediate UI:</strong> <code>UISystem</code> reads <code>GameplayState</code>
-                                and <code>PendingDecision</code> rather than tightly coupling UI callbacks into gameplay systems.
+                                <strong>Custom Execution (<code>UComboCalculation</code>):</strong> Captures the player's
+                                elevator-upgrade attributes (flat combo bonus and combo multiplier), reads weapon durability decay
+                                from <code>AGASWorldItem</code>, and scales output by enemy-specific <code>ComboMultiplier</code> values.
                             </li>
                         </ul>
                     </div>
                 </div>
             </section>
 
-            <!-- Section 3: Server-Authoritative LAN Multiplayer -->
+            <!-- Section 3: Data-Driven Inventory, MVC & Weapons -->
             <section class="mb-5">
                 <div class="card shadow border-0 rounded-4">
                     <div class="card-body p-5">
-                        <h2 class="fw-bolder text-primary mb-3">3. Server-Authoritative LAN Multiplayer (ENet)</h2>
+                        <h2 class="fw-bolder text-primary mb-3">3. Data-Driven Inventory, MVC Refactor &amp; Polymorphic Weapons</h2>
                         <p class="text-muted">
-                            Supports up to 4 players across 2 teams (any mix of local, remote LAN, and AI players)
-                            using a Host-authoritative UDP model built on ENet.
+                            Separated read-only <code>UPrimaryDataAsset</code> templates (<code>UItemBase</code> / <code>UWeaponBase</code>)
+                            from mutable runtime state (<code>FWeaponItem</code> structs in the Hotbar and <code>AGASWorldItem</code> world actors),
+                            and refactored HUD coupling into a strict MVC pipeline.
                         </p>
                         <div class="row g-4 mt-2">
                             <div class="col-md-6">
                                 <div class="bg-light p-4 rounded-4 h-100">
-                                    <h5 class="fw-bolder mb-2">Responsive Client + Sanitized Authority</h5>
+                                    <h5 class="fw-bolder mb-2">MVC State &amp; Delegate Flow</h5>
                                     <p class="small text-muted mb-0">
-                                        Clients run their aiming and power oscillation locally at 60 FPS so network jitter
-                                        never stutters shot timing, streaming live aim previews to spectators. On release,
-                                        the client sends a shot request that the host validates for turn ownership and clamps
-                                        to legal power bounds before applying the Jolt impulse.
+                                        <strong>Model</strong> (<code>ACharacterPlayerState</code>) owns the resizable Hotbar array,
+                                        grants/clears GAS abilities, and broadcasts <code>OnInventoryUpdated</code>,
+                                        <code>OnActiveItemChanged</code>, and <code>OnNewCombo</code>.
+                                        <strong>Controller</strong> (<code>AGeneralCharacter</code>) handles physical spawning/attachment via
+                                        <code>EquipWeaponFromHotbar</code>, while <strong>View</strong> (UMG) stays completely decoupled.
                                     </p>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="bg-light p-4 rounded-4 h-100">
-                                    <h5 class="fw-bolder mb-2">UDP Discovery &amp; Fault Tolerance</h5>
+                                    <h5 class="fw-bolder mb-2">Polymorphic Weapon Archetypes</h5>
                                     <p class="small text-muted mb-0">
-                                        Clients automatically discover LAN hosts via a non-blocking UDP broadcast beacon.
-                                        If a client drops mid-match, the host can wait for a reconnect or seamlessly swap
-                                        the slot to an AI bot; if a host disconnects, clients are given a retry or exit flow.
+                                        <code>AThrownWeaponBase</code> handles projectile knockback, 0.5s per-enemy cooldowns,
+                                        <code>BreakWeapon</code> explosions, and normal-aligned Niagara drywall decals
+                                        (<code>ImpactNormal.Z &lt; 0.5f</code>). <code>AMeleeWeaponBase</code> uses
+                                        <code>SpawnActorDeferred</code> to preserve collision profiles across runtime mesh swaps,
+                                        with AnimNotify and sphere-sweep hit detection.
                                     </p>
                                 </div>
                             </div>
@@ -343,236 +333,243 @@
                 </div>
             </section>
 
-            <!-- Section 4: Ghost-Ball AI & Multi-Device Input -->
+            <!-- Section 4: Progression, Seamless Travel & AI Panic Director -->
             <section class="mb-5">
                 <div class="card shadow border-0 rounded-4">
                     <div class="card-body p-5">
-                        <h2 class="fw-bolder text-primary mb-3">4. Ghost-Ball Geometry AI &amp; Multi-Device Input</h2>
-                        <p class="text-muted mb-3">
-                            <code>AISystem</code> plays using the same rules and cue-stick state machine as human players—making
-                            it easy to drop AI bots into single-player, local co-op, or LAN lobbies.
-                        </p>
+                        <h2 class="fw-bolder text-primary mb-3">4. Seamless Travel &amp; AI Panic Director</h2>
                         <ul class="text-muted mb-0">
                             <li class="mb-2">
-                                <strong>Ghost-Ball Shot Solver:</strong> Computes the ideal impact point <code>2R</code> behind each
-                                legal object ball along each pocket vector, scores cut-angle cosine and path clearance against
-                                blocking balls, and injects difficulty-tuned angular/power variance for Easy, Medium, and Hard bots.
+                                <strong>Seamless Travel &amp; Ability Restoration:</strong> Implemented
+                                <code>ACharacterPlayerState::CopyProperties</code> to carry upgrade attributes, hotbar size, and
+                                persistent rare weapons (<code>bPersistThroughLevels</code>) between combat floors and the elevator hub,
+                                deferring ability granting to <code>RestoreHotbarAbilities()</code> after <code>InitAbilityActorInfo</code>.
+                            </li>
+                            <li class="mb-2">
+                                <strong>Cinematic Transitions:</strong> Implemented smooth level transitions using
+                                <code>APlayerCameraManager::StartCameraFade</code> (<code>bHoldWhenFinished</code>) paired with
+                                <code>DisableInput</code> and <code>StopMovementImmediately</code> to prevent post-victory input.
                             </li>
                             <li>
-                                <strong>Remappable Multi-Input:</strong> <code>InputSystem</code> unifies mouse, remappable keyboard
-                                bindings, dual-stick gamepads, and touchscreen gestures (drag-to-aim, pinch-to-zoom), with
-                                Jolt narrowphase raycasting for Ball-in-Hand surface placement and overlap validation.
+                                <strong>Room-Wide "Panic Director":</strong> Connected player combo state to
+                                <code>AGASGameModeBase::TriggerLevelPanic</code>, toggling Blackboard keys so non-combatant
+                                <code>Coward</code> NPCs switch from wandering to sprinting and montage-driven cowering.
                             </li>
                         </ul>
                     </div>
                 </div>
             </section>
 
-            <!-- Section 5: Cross-Platform Delivery & Custom Tooling -->
+            <!-- Section 5: Debugging, Crash Analysis & Profiling -->
             <section class="mb-5">
                 <div class="card shadow border-0 rounded-4">
                     <div class="card-body p-5">
-                        <h2 class="fw-bolder text-primary mb-3">5. Cross-Platform Builds, Shaders &amp; Tooling</h2>
+                        <h2 class="fw-bolder text-primary mb-3">5. Post-Mortem Minidump Debugging &amp; Performance Profiling</h2>
                         <p class="text-muted mb-3">
-                            Leveraging my background in Systems &amp; DevOps engineering, the project was architected to build
-                            cleanly across Linux, Windows, and WebAssembly (itch.io) from a single codebase.
+                            Analyzed packaged Development <code>.dmp</code> crash dumps with <code>.pdb</code> symbols and x64 disassembly
+                            in JetBrains Rider to resolve shipping-only edge cases and stabilize frame times:
                         </p>
                         <ul class="text-muted mb-0">
                             <li class="mb-2">
-                                <strong>WebAssembly &amp; WebGL ES Port:</strong> Refactored the frame loop for Emscripten's
-                                <code>requestAnimationFrame</code> callback, switched Jolt to <code>JobSystemSingleThreaded</code>,
-                                and authored WebGL-compatible <code>#version 100</code> GLSL lighting shaders alongside desktop shaders.
+                                <strong>Shipping GC Race Condition (<code>0xC0000005</code>):</strong> Lethal damage in
+                                <code>AThrownWeaponBase::ProcessWeaponImpact</code> could destroy an enemy mid-overlap under GC pressure.
+                                Fixed by capturing <code>TWeakObjectPtr&lt;USkeletalMeshComponent&gt;</code> prior to damage execution,
+                                generating single-frame GAS contexts on impact, and deferring physics impulses to the next tick.
                             </li>
                             <li class="mb-2">
-                                <strong>Resolution-Independent UI &amp; Persistence:</strong> Built an automatic UI scaler
-                                (720p through 4K) and hooked into Dear ImGui's <code>ImGuiSettingsHandler</code> so graphics and
-                                audio preferences persist cleanly inside <code>imgui.ini</code>.
+                                <strong>Physics Thread Async Flush Crash:</strong> Eliminated <code>FlushAsyncLoading</code> fatal errors
+                                inside <code>UComboCalculation</code> by replacing <code>LoadSynchronous()</code> with instant RAM lookups
+                                (<code>Weapon-&gt;WeaponData.Get()</code>).
                             </li>
                             <li>
-                                <strong>Voice-Pooled Audio with Fallbacks:</strong> <code>SoundSystem</code> scales ball-clack and
-                                rail-thud volume/pitch by Jolt collision velocity using Raylib <code>LoadSoundAlias</code> pools,
-                                with procedural waveform generation as an automatic fallback.
+                                <strong>Physics, Cross-Compilation &amp; Profiling:</strong> Enabled Continuous Collision Detection
+                                (<code>bUseCCD = true</code>) for thin objects, configured Windows-to-Linux Clang + Vulkan SM6 cross-compilation,
+                                and profiled standalone builds with <code>stat unit</code> / <code>stat scenerendering</code>
+                                (achieving ~10ms frame times / 90–100 FPS) while disabling ticks on non-ticking item actors.
                             </li>
                         </ul>
                     </div>
                 </div>
             </section>
+
+            <!-- Code Showcase 1: ModifyComboTimer -->
             <section class="mb-5">
-            <div class="card shadow border-0 rounded-4 overflow-hidden">
-                <div class="card-header bg-light border-0 px-4 px-md-5 pt-4 pb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
-                    <div>
-                        <span class="badge bg-primary me-2">C++20</span>
-                        <span class="fw-bolder text-dark">Core Frame Loop &amp; Cross-Platform Entry</span>
+                <div class="card shadow border-0 rounded-4 overflow-hidden">
+                    <div class="card-header bg-light border-0 px-4 px-md-5 pt-4 pb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div>
+                            <span class="badge bg-primary me-2">UE5 GAS</span>
+                            <span class="fw-bolder text-dark">Dynamic Combo Timer ("Swap &amp; Reapply") + Panic Director</span>
+                        </div>
+                        <code class="text-muted small">CharacterPlayerState.cpp</code>
                     </div>
-                    <code class="text-muted small">BilliardsGame.cpp</code>
-                </div>
-                <div class="card-body p-4 p-md-5 pt-3">
-                    <p class="text-muted small mb-3">
-                        The entire game loop reads like a high-level pipeline: networking ticks every frame, authoritative
-                        simulation systems run on the host/local machine, and the same <code>UpdateDrawFrame()</code> drives
-                        both desktop and WebAssembly builds.
-                    </p>
-                    <pre class="bg-dark text-light p-4 rounded-4 mb-0 overflow-auto" style="font-size: 0.85rem; line-height: 1.5;"><code>void BilliardsGame::UpdateDrawFrame()
+                    <div class="card-body p-4 p-md-5 pt-3">
+                        <p class="text-muted small mb-3">
+                            Queries the active <code>Status.Combo.Active</code> effect's remaining duration, removes it prematurely
+                            to avoid triggering the expiration reset effect, injects the adjusted duration via <code>SetByCaller</code>,
+                            and notifies <code>AGASGameModeBase</code> to trigger room-wide NPC panic.
+                        </p>
+                        <pre class="bg-dark text-light p-4 rounded-4 mb-0 overflow-auto" style="font-size: 0.85rem; line-height: 1.5;"><code class="language-cpp">void ACharacterPlayerState::ModifyComboTimer(float PenaltyAmount)
 {
-    if (IsWindowResized()) render-&gt;Resize();
-    float dt = std::min(GetFrameTime(), 0.016f);
+    if (!AbilitySystemComponent || !ComboTimerEffectClass) return;
 
-    auto&amp; game = registry.ctx().get&lt;GameStateResource&gt;();
-    const auto&amp; binds = registry.ctx().get&lt;InputBindingsResource&gt;();
+    FGameplayTag ComboTag = FGameplayTag::RequestGameplayTag(FName("Status.Combo.Active"));
+    FGameplayTag SetByCallerTag = FGameplayTag::RequestGameplayTag(FName("SetByCaller.ComboTime"));
 
-    // Poll ENet lobby, live aim streams, and authoritative table sync
-    sysNetwork-&gt;Update(registry, network.get(), physics.get());
-
-    if (!game.isGamePaused &amp;&amp; game.currentGameState != GameplayState::MENU &amp;&amp; game.disconnectedSlotIndex &lt; 0)
+    if (!AbilitySystemComponent->HasMatchingGameplayTag(ComboTag))
     {
-        // Only Host or Local/Single-Player runs authoritative rules &amp; AI
-        if (network-&gt;GetRole() != NetworkRole::CLIENT)
+        FGameplayEffectContextHandle Context = AbilitySystemComponent->MakeEffectContext();
+        FGameplayEffectSpecHandle SpecHandle = AbilitySystemComponent->MakeOutgoingSpec(ComboTimerEffectClass, 1.0f, Context);
+        SpecHandle.Data.Get()-&gt;SetSetByCallerMagnitude(SetByCallerTag, ComboStartTime);
+        AbilitySystemComponent-&gt;ApplyGameplayEffectSpecToSelf(*SpecHandle.Data.Get());
+    }
+    else
+    {
+        FGameplayEffectQuery Query = FGameplayEffectQuery::MakeQuery_MatchAnyOwningTags(FGameplayTagContainer(ComboTag));
+        TArray&lt;float&gt; TimesRemaining = AbilitySystemComponent-&gt;GetActiveEffectsTimeRemaining(Query);
+
+        if (TimesRemaining.Num() &gt; 0)
         {
-            sysLogic-&gt;Update(registry, physics.get());
-            sysRules-&gt;Update(registry, physics.get());
-            sysAI-&gt;Update(registry, physics-&gt;GetSystem());
+            float NewTime = FMath::Max(0.05f, TimesRemaining[0] + PenaltyAmount);
+
+            AbilitySystemComponent-&gt;RemoveActiveEffects(Query);
+
+            FGameplayEffectContextHandle Context = AbilitySystemComponent-&gt;MakeEffectContext();
+            FGameplayEffectSpecHandle SpecHandle = AbilitySystemComponent-&gt;MakeOutgoingSpec(ComboTimerEffectClass, 1.0f, Context);
+            SpecHandle.Data.Get()-&gt;SetSetByCallerMagnitude(SetByCallerTag, NewTime);
+            AbilitySystemComponent-&gt;ApplyGameplayEffectSpecToSelf(*SpecHandle.Data.Get());
         }
 
-        sysInput-&gt;Update(registry, physics-&gt;GetSystem(), render-&gt;GetCamera(), network-&gt;GetLocalPeerID());
-        sysPhysics-&gt;Update(registry, physics.get(), dt);
+        if (AGASGameModeBase* GM = Cast&lt;AGASGameModeBase&gt;(UGameplayStatics::GetGameMode(this)))
+        {
+            GM-&gt;TriggerLevelPanic(true);
+        }
     }
-
-    sysSound-&gt;Update(registry);
-
-    render-&gt;Begin();
-        sysRender-&gt;Render(registry, physics-&gt;GetSystem());
-        if (IsKeyDown(binds.keyDebugPhysics)) sysPhysics-&gt;DebugDraw(registry, physics-&gt;GetSystem());
-    render-&gt;End();
-
-    sysUI-&gt;Update(registry, physics.get(), network.get(), sysNetwork.get());
-    render-&gt;FinalizeFrame();
-}
-
-void BilliardsGame::Run()
-{
-#if defined(__EMSCRIPTEN__)
-    emscripten_set_main_loop_arg(
-        [](void* arg) { static_cast&lt;BilliardsGame*&gt;(arg)-&gt;UpdateDrawFrame(); },
-        this, 0, 1
-    );
-#else
-    while (!WindowShouldClose()) UpdateDrawFrame();
-#endif
 }</code></pre>
                     </div>
                 </div>
             </section>
+
+            <!-- Code Showcase 2: UComboCalculation -->
             <section class="mb-5">
-            <div class="card shadow border-0 rounded-4 overflow-hidden">
-                <div class="card-header bg-light border-0 px-4 px-md-5 pt-4 pb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
-                    <div>
-                        <span class="badge bg-primary me-2">EnTT ECS</span>
-                        <span class="fw-bolder text-dark">Decoupled Queries via Views &amp; Context Resources</span>
+                <div class="card shadow border-0 rounded-4 overflow-hidden">
+                    <div class="card-header bg-light border-0 px-4 px-md-5 pt-4 pb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div>
+                            <span class="badge bg-primary me-2">Execution Calc</span>
+                            <span class="fw-bolder text-dark">Attribute Capture, Durability Decay &amp; Non-Blocking Lookup</span>
+                        </div>
+                        <code class="text-muted small">ComboCalculation.cpp</code>
                     </div>
-                    <code class="text-muted small">LogicSystem.cpp</code>
-                </div>
-                <div class="card-body p-4 p-md-5 pt-3">
-                    <p class="text-muted small mb-3">
-                        Systems share state through <code>registry.ctx()</code> and operate on entities matching component views.
-                        Here, <code>LogicSystem</code> swaps pocketed balls onto the <code>SLATEBALLS</code> layer, updates
-                        <code>TurnReport</code>, and dispatches velocity-scaled audio events without holding a pointer to
-                        <code>SoundSystem</code> or <code>RulesSystem</code>.
-                    </p>
-            <pre class="bg-dark text-light p-4 rounded-4 mb-0 overflow-auto" style="font-size: 0.85rem; line-height: 1.5;"><code>// Shared state accessed from registry.ctx() — no cross-system pointers needed
-auto&amp; game   = registry.ctx().get&lt;GameStateResource&gt;();
-auto&amp; report = registry.ctx().get&lt;TurnReport&gt;();
-auto&amp; audio  = registry.ctx().get&lt;AudioStateResource&gt;();
-
-// 1. Ball vs. Pocket Sensor: drop ball through the slate &amp; notify audio
-if (registry.all_of&lt;PocketComponent&gt;(sensor) &amp;&amp; !registry.all_of&lt;PocketedTag&gt;(ball))
+                    <div class="card-body p-4 p-md-5 pt-3">
+                        <p class="text-muted small mb-3">
+                            Captures elevator-upgrade attributes (internally named <code>Intelligence</code> and <code>Dexterity</code>
+                            from an earlier RPG prototype, repurposed via <code>UAttributeSettings</code> into a combo multiplier and
+                            flat combo bonus), reads weapon durability decay with a non-blocking <code>WeaponData.Get()</code> lookup
+                            (preventing physics-thread <code>FlushAsyncLoading</code> crashes), and applies enemy-specific multipliers.
+                        </p>
+                        <pre class="bg-dark text-light p-4 rounded-4 mb-0 overflow-auto" style="font-size: 0.85rem; line-height: 1.5;"><code class="language-cpp">void UComboCalculation::Execute_Implementation(
+    const FGameplayEffectCustomExecutionParameters&amp; ExecutionParams,
+    OUT FGameplayEffectCustomExecutionOutput&amp; OutExecutionOutput) const
 {
-    auto&amp; ballComp = registry.get&lt;BallComponent&gt;(ball);
-    auto&amp; ballPhys = registry.get&lt;PhysicsComponent&gt;(ball);
+    float Intelligence = 0.0f;
+    float Dexterity = 0.0f;
+    ExecutionParams.AttemptCalculateCapturedAttributeMagnitude(ComboStatics().IntelligenceDef, FAggregatorEvaluateParameters(), Intelligence);
+    ExecutionParams.AttemptCalculateCapturedAttributeMagnitude(ComboStatics().DexterityDef, FAggregatorEvaluateParameters(), Dexterity);
 
-    ballComp.sunkInPocket = registry.get&lt;PocketComponent&gt;(sensor).pocket;
-    if (ballComp.group == BallGroup::CUE) report.cueBallSunk = true;
-    else report.ballsPocketed.push_back(ball);
+    const FGameplayEffectContextHandle&amp; ContextHandle = ExecutionParams.GetOwningSpec().GetContext();
+    AGASWorldItem* Weapon = Cast&lt;AGASWorldItem&gt;(ContextHandle.GetSourceObject());
+    ACharacterPlayerState* CharacterState = Cast&lt;ACharacterPlayerState&gt;(ContextHandle.GetInstigator());
+    UCharacterAttributeSet* AttributeSet = CharacterState ? CharacterState-&gt;CharacterAttributeSet : nullptr;
 
-    // Swap collision layer so the ball falls through the solid slate bed
-    bi.SetObjectLayer(ballPhys.bodyID, Layers::SLATEBALLS);
-    bi.ActivateBody(ballPhys.bodyID);
-    registry.emplace&lt;PocketedTag&gt;(ball);
-
-    audio.PlaySFX(SoundEffectType::POCKET_DROP, 1.0f);
-}
-
-// 2. View query: advance state machine once all active balls come to rest
-bool anyMoving = false;
-auto view = registry.view&lt;PhysicsComponent, BallComponent, TransformComponent&gt;();
-for (auto entity : view)
-{
-    if (bi.IsActive(view.get&lt;PhysicsComponent&gt;(entity).bodyID))
+    AEnemyBase* HitEnemy = nullptr;
+    if (const FHitResult* HitResult = ContextHandle.GetHitResult())
     {
-        anyMoving = true;
-        break;
+        HitEnemy = Cast&lt;AEnemyBase&gt;(HitResult-&gt;GetActor());
     }
-}
-if (!anyMoving) game.currentGameState = GameplayState::EVALUATING;</code></pre>
-                </div>
-            </div>
-        </section>
-        <section class="mb-5">
-        <div class="card shadow border-0 rounded-4 overflow-hidden">
-            <div class="card-header bg-light border-0 px-4 px-md-5 pt-4 pb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
-                <div>
-                    <span class="badge bg-primary me-2">ENet UDP</span>
-                    <span class="fw-bolder text-dark">Packed Binary Packets &amp; Sanitized Host Authority</span>
-                </div>
-                <code class="text-muted small">NetworkSystem.cpp</code>
-            </div>
-            <div class="card-body p-4 p-md-5 pt-3">
-                <p class="text-muted small mb-3">
-                    Compact, byte-packed UDP packets minimize bandwidth. Clients charge shots locally for smooth 60 FPS feel,
-                    while the host verifies turn ownership (<code>isCurrentShooter</code>) and sanitizes incoming values
-                    before applying impulses to the authoritative Jolt simulation.
-                </p>
-                <pre class="bg-dark text-light p-4 rounded-4 mb-0 overflow-auto" style="font-size: 0.85rem; line-height: 1.5;"><code>#pragma pack(push, 1)
-struct PktShotRequest { uint8_t type = PKT_SHOT_REQUEST; float rotation; float power; };
-struct PktLiveAim     { uint8_t type = PKT_LIVE_AIM; float cueRotation; float cuePower; bool isCharging; float bihX, bihZ; };
-struct PktTableSync
-{
-    uint8_t type = PKT_TABLE_SYNC;
-    GameplayState gameState;
-    PendingDecision pendingDecision;
-    uint8_t activePlayerIdx;
-    bool isTableOpen, isBreakShot, restrictToKitchen;
-    PocketLocation calledPocket;
-    float cueRotation, cuePower, bihX, bihZ;
-    BallGroup playerGroups[4];
-    uint8_t sunkCount, sunkBalls[16];
-    BallNetState balls[16];
-};
-#pragma pack(pop)
 
-void NetworkSystem::ExecuteSanitizedServerShot(entt::registry&amp; registry, PhysicsSetup* physSetup, float rotation, float rawPower)
-{
-    auto&amp; game = registry.ctx().get&lt;GameStateResource&gt;();
-    if (game.currentGameState != GameplayState::AIMING &amp;&amp; game.currentGameState != GameplayState::SHOOTING) return;
+    UWeaponBase* LoadedWeaponData = Weapon ? Cast&lt;UWeaponBase&gt;(Weapon-&gt;WeaponData.Get()) : nullptr;
+    float FinalComboToAdd = 0.0f;
 
-    // Sanitize client inputs to prevent NaN injection or spoofed shot power
-    if (!std::isfinite(rotation)) rotation = 0.0f;
-    if (!std::isfinite(rawPower)) rawPower = 0.05f;
-    float cleanPower = std::clamp(rawPower, 0.05f, 1.0f);
+    if (Weapon &amp;&amp; AttributeSet &amp;&amp; LoadedWeaponData)
+    {
+        int32 MaxDurabilityWithStat = LoadedWeaponData-&gt;bPersistThroughLevels
+            ? LoadedWeaponData-&gt;MaxDurability + AttributeSet-&gt;GetWisdom()
+            : LoadedWeaponData-&gt;MaxDurability;
 
-    // Apply validated impulse to the cue ball on the authoritative host
-    Vector3 dir = { -std::cos(rotation), 0.0f, -std::sin(rotation) };
-    JPH::Vec3 impulse(dir.x * cleanPower * 100.0f, 0.0f, dir.z * cleanPower * 100.0f);
+        float LostDurability = MaxDurabilityWithStat - Weapon-&gt;CurrentDurability;
+        float WeaponComboOutput = FMath::Max(0.0f, Weapon-&gt;BaseCombo - (Weapon-&gt;ComboDecay * LostDurability));
 
-    auto&amp; bi = physSetup-&gt;GetSystem()-&gt;GetBodyInterface();
-    bi.SetObjectLayer(cueBallBodyID, Layers::BALLS);
-    bi.ActivateBody(cueBallBodyID);
-    bi.AddImpulse(cueBallBodyID, impulse);
+        float DexAddition = GetDefault&lt;UAttributeSettings&gt;()-&gt;CorpViolence_FlatComboBonus * Dexterity;
+        float IntMultiplier = 1.0f + (Intelligence * GetDefault&lt;UAttributeSettings&gt;()-&gt;Productivity_ComboMultiplierPerLevel);
+        float EnemyMultiplier = HitEnemy ? HitEnemy-&gt;ComboMultiplier : 1.0f;
 
-    game.currentGameState = GameplayState::RESOLVING;
+        FinalComboToAdd = (WeaponComboOutput + DexAddition) * IntMultiplier * EnemyMultiplier;
+    }
+
+    FinalComboToAdd = FMath::CeilToInt(FinalComboToAdd);
+    OutExecutionOutput.AddOutputModifier(
+        FGameplayModifierEvaluatedData(UCharacterAttributeSet::GetCurrentComboPointAttribute(), EGameplayModOp::Additive, FinalComboToAdd)
+    );
 }</code></pre>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+
+            <!-- Code Showcase 3: GC Race Condition Fix -->
+            <section class="mb-5">
+                <div class="card shadow border-0 rounded-4 overflow-hidden">
+                    <div class="card-header bg-light border-0 px-4 px-md-5 pt-4 pb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div>
+                            <span class="badge bg-primary me-2">Memory Safety</span>
+                            <span class="fw-bolder text-dark">Shipping GC Race-Condition Guard &amp; Next-Tick Ragdoll Impulse</span>
+                        </div>
+                        <code class="text-muted small">ThrownWeaponBase.cpp</code>
+                    </div>
+                    <div class="card-body p-4 p-md-5 pt-3">
+                        <p class="text-muted small mb-3">
+                            Captures <code>TWeakObjectPtr&lt;USkeletalMeshComponent&gt;</code> before applying lethal GAS damage
+                            and defers the ragdoll impulse to the next tick, preventing <code>0xC0000005</code> dangling-pointer
+                            access violations when an enemy is destroyed mid-overlap.
+                        </p>
+                        <pre class="bg-dark text-light p-4 rounded-4 mb-0 overflow-auto" style="font-size: 0.85rem; line-height: 1.5;"><code class="language-cpp">// Capture weak mesh pointer &amp; impulse vector BEFORE lethal damage can destroy the actor
+TWeakObjectPtr&lt;USkeletalMeshComponent&gt; WeakEnemyMesh = nullptr;
+FVector LaunchImpulse = FVector::ZeroVector;
+FName HitBone = bFromSweep ? SweepResult.BoneName : NAME_None;
+
+if (ACharacter* HitCharacter = Cast&lt;ACharacter&gt;(OtherActor))
+{
+    WeakEnemyMesh = HitCharacter-&gt;GetMesh();
+
+    FVector PushDirection = HitCharacter-&gt;GetActorLocation() - GetActorLocation();
+    PushDirection.Z = 0.0f;
+    PushDirection.Normalize();
+    PushDirection.Z = 0.4f;
+    PushDirection.Normalize();
+
+    LaunchImpulse = PushDirection * KnockBackForce;
+}
+
+// Generate fresh single-frame GAS context/spec on impact and apply damage
+FGameplayEffectContextHandle Context = ThrowerASC-&gt;MakeEffectContext();
+Context.AddSourceObject(this);
+Context.AddHitResult(SweepResult);
+FGameplayEffectSpecHandle DamageSpec = ThrowerASC-&gt;MakeOutgoingSpec(LoadedWeaponData-&gt;WeaponEffect, 1.0f, Context);
+TargetASC-&gt;ApplyGameplayEffectSpecToSelf(*DamageSpec.Data.Get());
+
+// Safely apply ragdoll impulse next tick only if the mesh survived GC
+if (WeakEnemyMesh.IsValid())
+{
+    GetWorld()-&gt;GetTimerManager().SetTimerForNextTick([WeakEnemyMesh, LaunchImpulse, HitBone]()
+    {
+        if (WeakEnemyMesh.IsValid() &amp;&amp; WeakEnemyMesh-&gt;IsSimulatingPhysics())
+        {
+            WeakEnemyMesh-&gt;AddImpulse(LaunchImpulse, HitBone, true);
+        }
+    });
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
         </div>
     </div>
 </div>

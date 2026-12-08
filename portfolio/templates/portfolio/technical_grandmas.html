@@ -1,0 +1,262 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+
+{% block title %}Driving To Grandma's — Technical Breakdown{% endblock %}
+
+{% block content %}
+<div class="container px-5 my-5">
+
+    <!-- Back link -->
+    <div class="mb-4">
+        <a class="text-decoration-none fw-bolder" href="{% url 'projects' %}">
+            <i class="bi bi-arrow-left me-1"></i> Back to Projects
+        </a>
+    </div>
+
+    <!-- Hero Header -->
+    <section class="mb-5">
+        <div class="card shadow border-0 rounded-4 overflow-hidden">
+            <div class="card-body p-5">
+                <div class="row gx-5 align-items-center">
+                    <div class="col-lg-10">
+                        <div class="badge bg-gradient-primary-to-secondary text-white mb-3">
+                            <div class="text-uppercase">Driving To Grandma's · Technical Case Study</div>
+                        </div>
+                        <h1 class="display-5 fw-bolder mb-3">
+                            <span class="text-gradient d-inline">Driving To Grandma's</span>
+                        </h1>
+                        <p class="lead text-muted mb-4">
+                            A UI- and Blueprint-heavy road-trip management game built in <strong>Unreal Engine 5</strong>.
+                            Originally prototyped by designers in Blueprints, the core simulation and widget foundations were
+                            refactored into <strong>C++</strong>—exposing clean <code>Blueprintable</code> classes,
+                            <code>BindWidget</code> UMG bases, and delegate-driven hooks so designers could iterate safely without regressions.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a class="btn btn-primary px-4 py-2 fw-bolder"
+                               href="https://futuregames.itch.io/driving-to-grandmas"
+                               target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-controller me-2"></i>View on Itch.io
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Tech Stack Strip -->
+                <div class="row row-cols-2 row-cols-md-4 g-3 mt-4 pt-4 border-top">
+                    <div class="col"><div class="bg-light rounded-4 p-3 text-center small fw-bolder">C++</div></div>
+                    <div class="col"><div class="bg-light rounded-4 p-3 text-center small fw-bolder">Unreal Engine 5</div></div>
+                    <div class="col"><div class="bg-light rounded-4 p-3 text-center small fw-bolder">UMG / BindWidget</div></div>
+                    <div class="col"><div class="bg-light rounded-4 p-3 text-center small fw-bolder">Blueprints</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simple Architecture Diagram Card -->
+    <section class="mb-5">
+        <div class="card shadow border-0 rounded-4">
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bolder text-primary mb-2">C++ Core to Designer Blueprint Architecture</h2>
+                    <p class="text-muted mb-0">
+                        Core travel math, timers, and passenger state live in C++ and broadcast Dynamic Multicast Delegates
+                        to <code>BindWidget</code> UMG classes and designer Blueprints.
+                    </p>
+                </div>
+
+                <div class="bg-light rounded-4 p-3 p-md-4 text-center">
+                    <svg viewBox="0 0 980 390" xmlns="http://www.w3.org/2000/svg"
+                        style="max-width: 100%; height: auto; font-family: 'Plus Jakarta Sans', system-ui, sans-serif;"
+                        role="img" aria-label="Driving to Grandmas C++ and Blueprint Architecture Diagram">
+                        <defs>
+                            <linearGradient id="gmaHeroGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#1e30f3" />
+                                <stop offset="100%" stop-color="#e21e80" />
+                            </linearGradient>
+                            <linearGradient id="gmaHubGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#141e30" />
+                                <stop offset="100%" stop-color="#243b55" />
+                            </linearGradient>
+                            <marker id="gmaArrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e30f3" />
+                            </marker>
+                            <marker id="gmaArrowAccent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#e21e80" />
+                            </marker>
+                        </defs>
+
+                        <!-- TIER 1: C++ SIMULATION CORE -->
+                        <rect x="48" y="20" width="884" height="66" rx="12" fill="url(#gmaHeroGrad)" />
+                        <text x="490" y="47" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">
+                            AGmaGameState &amp; AVehicleActor (C++ Simulation Core)
+                        </text>
+                        <text x="490" y="69" text-anchor="middle" fill="#e9ecef" font-size="12">
+                            Timer-Driven Travel Loop  |  Fuel, Time &amp; Stat Interpolation  |  Minigame Interrupts
+                        </text>
+
+                        <!-- Arrows: Core -> Subsystems -->
+                        <line x1="190" y1="86" x2="190" y2="128" stroke="#1e30f3" stroke-width="1.8" marker-end="url(#gmaArrowBlue)" />
+                        <line x1="490" y1="86" x2="490" y2="128" stroke="#1e30f3" stroke-width="1.8" marker-end="url(#gmaArrowBlue)" />
+                        <line x1="790" y1="86" x2="790" y2="128" stroke="#1e30f3" stroke-width="1.8" marker-end="url(#gmaArrowBlue)" />
+
+                        <!-- TIER 2: C++ DATA & GAMEPLAY COMPONENTS -->
+                        <rect x="48" y="132" width="284" height="78" rx="10" fill="#ffffff" stroke="#1e30f3" stroke-width="2" />
+                        <text x="190" y="159" text-anchor="middle" fill="#1e30f3" font-size="14" font-weight="700">APassenger &amp; ARadioActor</text>
+                        <text x="190" y="179" text-anchor="middle" fill="#495057" font-size="11">Bladder, Patience &amp; Tired Penalties</text>
+                        <text x="190" y="195" text-anchor="middle" fill="#6c757d" font-size="11">OnBladderChanged / OnPatienceChanged</text>
+
+                        <rect x="348" y="132" width="284" height="78" rx="10" fill="#ffffff" stroke="#1e30f3" stroke-width="2" />
+                        <text x="490" y="159" text-anchor="middle" fill="#1e30f3" font-size="14" font-weight="700">UMapNodeDataAsset</text>
+                        <text x="490" y="179" text-anchor="middle" fill="#495057" font-size="11">UDataAsset Stop Definitions</text>
+                        <text x="490" y="195" text-anchor="middle" fill="#6c757d" font-size="11">EStopTag, Stat Deltas &amp; Behavior Trees</text>
+
+                        <rect x="648" y="132" width="284" height="78" rx="10" fill="#ffffff" stroke="#1e30f3" stroke-width="2" />
+                        <text x="790" y="159" text-anchor="middle" fill="#1e30f3" font-size="14" font-weight="700">UMinigameWidgetBlueprintBase</text>
+                        <text x="790" y="179" text-anchor="middle" fill="#495057" font-size="11">IMinigameInterface &amp; Timer Handles</text>
+                        <text x="790" y="195" text-anchor="middle" fill="#6c757d" font-size="11">OnMinigameCompleted &amp; Penalty/Reward</text>
+
+                        <!-- Arrows: Subsystems -> Designer UMG/BP Layer -->
+                        <line x1="190" y1="210" x2="190" y2="254" stroke="#e21e80" stroke-width="1.8" marker-end="url(#gmaArrowAccent)" />
+                        <line x1="490" y1="210" x2="490" y2="254" stroke="#e21e80" stroke-width="1.8" marker-end="url(#gmaArrowAccent)" />
+                        <line x1="790" y1="210" x2="790" y2="254" stroke="#e21e80" stroke-width="1.8" marker-end="url(#gmaArrowAccent)" />
+
+                        <!-- TIER 3: DESIGNER UMG & BLUEPRINT LAYER -->
+                        <rect x="48" y="258" width="884" height="106" rx="14" fill="url(#gmaHubGrad)" />
+                        <text x="490" y="286" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">
+                            Designer UMG &amp; Blueprint Layer (UPROPERTY(meta = (BindWidget)))
+                        </text>
+                        <text x="490" y="312" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="600">
+                            UTogetherUW  ·  UNavigationUW  ·  UDashboardUW  ·  UMapNodeUW  ·  UPassengerCardUW
+                        </text>
+                        <text x="490" y="338" text-anchor="middle" fill="#ced4da" font-size="11">
+                            Designers style widgets, animate road-trip maps, and script stop events safely on top of C++ state &amp; delegates
+                        </text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="row gx-5 justify-content-center">
+        <div class="col-lg-11 col-xl-10">
+
+            <!-- Blurb 1 -->
+            <section class="mb-5">
+                <div class="card shadow border-0 rounded-4">
+                    <div class="card-body p-5">
+                        <h2 class="fw-bolder text-primary mb-3">1. Blueprint-to-C++ Core Refactor</h2>
+                        <p class="text-muted mb-0">
+                            The game began as a designer-built Blueprint prototype with tightly coupled UI and gameplay logic.
+                            We migrated the core simulation—<code>AGmaGameState</code>, <code>AVehicleActor</code>, and
+                            <code>APassenger</code>—into C++, exposing clean <code>BlueprintCallable</code> functions,
+                            <code>BlueprintPure</code> getters, and Dynamic Multicast Delegates
+                            (<code>OnTimeUpdated</code>, <code>OnTravelProgressUpdated</code>, <code>OnPatienceChanged</code>,
+                            <code>OnBladderChanged</code>) so designers could bind UI reactions without risking state corruption.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Blurb 2 -->
+            <section class="mb-5">
+                <div class="card shadow border-0 rounded-4">
+                    <div class="card-body p-5">
+                        <h2 class="fw-bolder text-primary mb-3">2. Designer-Safe UMG &amp; DataAsset Foundations</h2>
+                        <p class="text-muted mb-0">
+                            Built C++ <code>UUserWidget</code> base classes (<code>UNavigationUW</code>, <code>UDashboardUW</code>,
+                            <code>UPassengerCardUW</code>, <code>UMinigameWidgetBlueprintBase</code>) using
+                            <code>UPROPERTY(meta = (BindWidget))</code> so designers could freely arrange and animate UMG
+                            layouts while C++ handled map road generation, node selection, and minigame completion contracts.
+                            Paired this with <code>UMapNodeDataAsset</code> so designers could configure stop types, stat deltas,
+                            and Behavior Trees directly in data assets.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Blurb 3 -->
+            <section class="mb-5">
+                <div class="card shadow border-0 rounded-4">
+                    <div class="card-body p-5">
+                        <h2 class="fw-bolder text-primary mb-3">3. Timer-Driven Travel &amp; Minigame Interrupts</h2>
+                        <p class="text-muted mb-0">
+                            Replaced fragile Blueprint Tick chains with a deterministic timer loop in
+                            <code>AGmaGameState::StartTravelAnimation()</code>. During road travel, C++ interpolates clock time,
+                            fuel consumption, and every passenger's patience and bladder levels, while supporting clean
+                            <code>StopTravelAnimation()</code> / <code>ResumeTravelAnimation()</code> pauses whenever a random
+                            roadside minigame interrupts the trip.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Single Code Snippet -->
+            <section class="mb-5">
+                <div class="card shadow border-0 rounded-4 overflow-hidden">
+                    <div class="card-header bg-light border-0 px-4 px-md-5 pt-4 pb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div>
+                            <span class="badge bg-primary me-2">UE5 C++</span>
+                            <span class="fw-bolder text-dark">Timer-Driven Travel Interpolation &amp; Delegate Broadcasts</span>
+                        </div>
+                        <code class="text-muted small">GmaGameState.cpp</code>
+                    </div>
+                    <div class="card-body p-4 p-md-5 pt-3">
+                        <p class="text-muted small mb-3">
+                            Drives road-trip UI updates on a fixed timer tick (<code>TimeTickRate</code>), lerping clock time,
+                            fuel, and passenger stats while broadcasting delegates to decoupled UMG widgets.
+                        </p>
+                        <pre class="bg-dark text-light p-4 rounded-4 mb-0 overflow-auto" style="font-size: 0.85rem; line-height: 1.5;"><code class="language-cpp">void AGmaGameState::AnimateTravelUI()
+{
+    TimeAnimationDelta += TimeTickRate;
+    float RatioTimePassed = FMath::Clamp(TimeAnimationDelta / MapTravelDuration, 0.0f, 1.0f);
+
+    OnTravelProgressUpdated.Broadcast(RatioTimePassed);
+
+    int32 CurrentTotalMinutes = (Hour * 60) + Minute;
+    int32 TargetTotalMinutes = CurrentTotalMinutes + EstimatedMinutesToTravel;
+    int32 LerpedMinutes = FMath::Lerp(CurrentTotalMinutes, TargetTotalMinutes, RatioTimePassed);
+
+    TempHour = (LerpedMinutes / 60) % 24;
+    TempMinute = LerpedMinutes % 60;
+    OnTimeUpdated.Broadcast(TempHour, TempMinute);
+
+    if (Vehicle)
+    {
+        float DisplayGas = FMath::Lerp(Vehicle-&gt;Gas, EstimatedTravelGasUse, RatioTimePassed);
+        Vehicle-&gt;OnGasChanged.Broadcast(DisplayGas);
+
+        for (APassenger* Person : Vehicle-&gt;Passengers)
+        {
+            if (!Person) continue;
+
+            float TargetPatience = Person-&gt;Patience;
+            float TargetBladder = Person-&gt;Bladder;
+
+            switch (Person-&gt;GetPassengerRole())
+            {
+            case EPassengerRole::Driver:
+                TargetPatience = EstimatedDadPatienceDelta; TargetBladder = EstimatedDadBladderDelta; break;
+            case EPassengerRole::Wife:
+                TargetPatience = EstimatedWifePatienceDelta; TargetBladder = EstimatedWifeBladderDelta; break;
+            case EPassengerRole::Son:
+                TargetPatience = EstimatedSonPatienceDelta; TargetBladder = EstimatedSonBladderDelta; break;
+            case EPassengerRole::Daughter:
+                TargetPatience = EstimatedDaughterPatienceDelta; TargetBladder = EstimatedDaughterBladderDelta; break;
+            }
+
+            Person-&gt;OnPatienceChanged.Broadcast(FMath::Lerp(Person-&gt;Patience, TargetPatience, RatioTimePassed));
+            Person-&gt;OnBladderChanged.Broadcast(FMath::Lerp(Person-&gt;Bladder, TargetBladder, RatioTimePassed));
+        }
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+</div>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+{% endblock %}
